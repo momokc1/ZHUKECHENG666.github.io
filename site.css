@@ -6,21 +6,24 @@ nav,.wrap,footer{width:min(88%,1120px);margin:auto;display:flex;align-items:cent
 nav{height:60px;gap:24px}
 .brand,label,.store{display:inline-flex;align-items:center;gap:8px}
 .brand{margin-right:auto;font-size:21px;letter-spacing:-.6px;font-weight:700}
-.brand img{width:38px}
+.brand img{width:38px;border-radius:24%;mix-blend-mode:multiply}
 select{border:0;background:transparent;color:inherit;cursor:pointer;font-size:14px}
 .pill,.store{background:#201c20;color:white;border-radius:40px;font-weight:550;transition:background .25s}
 .pill{padding:6px 18px;font-size:14px}
 .store{padding:15px 26px}
 .store:hover,.pill:hover{background:#a91648}
 .hero{position:relative;overflow:hidden;background:linear-gradient(165deg,#fff 6%,#fff7f0 40%,#ffbc91 83%)}
-.sky{position:absolute;bottom:0;width:100%;height:93%}
+.sky{position:absolute;bottom:0;width:100%;height:83%}
 .wrap{position:relative;justify-content:space-around}
 .hero .wrap{height:clamp(700px,calc(100svh - 60px),1020px)}
-.copy{width:53%;transform:translateY(-10%);z-index:1}
-strong{font-size:clamp(18px,1.6vw,24px);font-weight:600}
+.copy{width:53%;transform:translateY(-8%);z-index:1}
+strong{font-size:clamp(18px,1.6vw,23px);font-weight:600;letter-spacing:-.03em}
 h1{font-size:min(6.4vw,82px);line-height:1.18;letter-spacing:-.055em;margin:20px 0}
 :lang(en) h1{font-size:min(6vw,76px)}
-:lang(ja) h1{font-size:min(5.4vw,69px)}
+html:lang(ja) body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-break:strict}
+:lang(ja) h1{font-size:min(6vw,76px);line-height:1.16;letter-spacing:-.035em;font-feature-settings:"palt";margin:20px 0 26px}
+:lang(ja) p{font-size:clamp(15px,1.4vw,20px);line-height:1.8;white-space:pre-line;font-weight:500;letter-spacing:.005em;font-feature-settings:"palt"}
+:lang(ja) h2,:lang(ja) button b{font-feature-settings:"palt";letter-spacing:-.025em}
 em{font-style:normal;color:#ba2145;background:linear-gradient(105deg,#a20c46,#ef6239);background-clip:text;-webkit-text-fill-color:transparent}
 p{font-size:clamp(17px,1.5vw,22px);margin:0 0 32px;color:#593f40;max-width:24em;text-wrap:pretty}
 .scene{position:relative;margin-right:5%}
@@ -28,16 +31,26 @@ p{font-size:clamp(17px,1.5vw,22px);margin:0 0 32px;color:#593f40;max-width:24em;
 .phone{height:min(39vw * 2.17,clamp(560px,76svh,800px));aspect-ratio:1320/2868;position:relative;border:8px solid #111;border-radius:min(7.6svh,78px);box-shadow:0 0 0 2px #a6a2a1,0 0 0 4px #383536,0 24px 48px #5c162b40;overflow:hidden;background:#f2f2f7}
 .phone img{position:absolute;width:100%;height:100%;object-fit:fill}
 .scene .phone:after{content:"";position:absolute;top:1.5%;left:36%;width:28%;height:4%;border-radius:40px;background:black}
-.more{position:absolute;bottom:22px;color:white;left:50%;transform:translateX(-50%);font-size:14px;font-weight:600}
+.actions,.more{display:flex;align-items:center;gap:24px}
+.more{gap:8px;font-weight:550;color:#95163c}
+.more i{width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translateY(-2px)}
+.more:hover span{text-decoration:underline}
 #features{height:300svh;background:#faf9f8}
 .sticky{height:calc(100svh - 60px);position:sticky;top:60px}
 #slides{height:min(72svh,740px)}
 #slides img{transition:opacity .55s,transform .7s}
 #slides img[aria-hidden=true]{opacity:0;transform:translateY(8%)}
-#steps{width:46%}
+#steps{width:46%;counter-reset:feature}
+#steps h2{font-size:min(3vw,42px);line-height:1.28;margin-bottom:42px}
+#steps button{counter-increment:feature;position:relative;padding-left:44px}
+#steps button:before{content:counter(feature,decimal-leading-zero);position:absolute;left:0;top:1.9em;font:600 15px/1.5 -apple-system,sans-serif;letter-spacing:.02em}
+#steps button[aria-pressed=false] span{display:none}
+#steps button[aria-pressed=true] span{animation:appear .5s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}}
+.end img{border-radius:23%;box-shadow:0 8px 28px #85284117;margin-bottom:18px}
 button{display:block;width:100%;border:0;border-top:1px solid #ddd;background:none;text-align:left;padding:24px 0;font:inherit;cursor:pointer;color:#787477;transition:color .4s}
-button b{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.04em}
-button span{display:block;color:#504a50;margin-top:8px;font-size:18px}
+button b{font-size:clamp(24px,2.1vw,30px);letter-spacing:-.04em}
+button span{display:block;color:#504a50;margin-top:12px;font-size:17px;line-height:1.75}
 button[aria-pressed=true]{color:#b01848;border-color:currentColor}
 .end{text-align:center;padding:12vh 4%;background:linear-gradient(white,#ffe8db)}
 h2{font-size:clamp(28px,4vw,62px);letter-spacing:-.05em;margin:0 0 28px}
@@ -51,13 +64,21 @@ footer a:hover{text-decoration:underline}
  .hero .wrap{height:auto;padding:48px 0 75px;width:94%}
  .copy{width:100%;text-align:center;transform:none}
  h1,:lang(en) h1{font-size:min(12vw,65px);margin:12px 0}
- :lang(ja) h1{font-size:min(10vw,56px)}
+ :lang(ja) h1{font-size:min(11.8vw,62px)}
  p{font-size:16px;margin:0 auto 22px;width:91%}
  .store{padding:12px 21px;font-size:15px}
  .scene{margin:0}.phone{height:min(127vw,555px);border-radius:min(12vw,54px);border-width:6px}
  .sky{height:65%;width:150%;left:-25%}
- #slides{height:min(47svh,calc(100svh - 390px),475px);border-radius:min(4.6svh,calc(10svh - 39px),46px)}
- #steps{width:100%}
+ #slides{height:min(47svh,calc(100svh - 442px),475px);border-radius:min(4.6svh,calc(10svh - 44px),46px)}
+ .actions{justify-content:center;gap:18px;font-size:14px}
+ :lang(ja) h1{margin:12px 0 16px;text-indent:.4em}
+ :lang(ja) p{font-size:min(3.9vw,17px);width:100%}
+ #steps{width:100%;max-width:460px}
+ #steps h2{font-size:clamp(21px,6vw,27px);margin-bottom:14px}
+ #steps button{padding-left:30px}
+ #steps button:lang(ja) b{font-size:min(4.85vw,21px)}
+ .end h2:lang(ja){font-size:min(6vw,38px)}
+ #steps button:before{font-size:13px;top:15px}
  button{padding:12px 0}button b{font-size:20px}button span{font-size:15px}
  button[aria-pressed=false] span{display:none}
  .sticky{gap:26px}
@@ -66,7 +87,7 @@ footer a:hover{text-decoration:underline}
 @media(prefers-reduced-motion:reduce),(max-height:640px),(max-width:360px){
  #features,.sticky{height:auto}.sticky{position:relative;top:auto;padding:65px 0}
  .sticky #slides{height: min(110vw,510px);border-radius:42px}
- *{transition:none!important}
+ *{transition:none!important;animation:none!important}
 }
 #features{scroll-margin-top:60px}
 @media(min-width:761px) and (max-height:800px){
@@ -79,4 +100,22 @@ footer a:hover{text-decoration:underline}
 }
 @media(prefers-reduced-motion:no-preference){
  .sticky{opacity:var(--reveal,1);transform:translateY(calc((1 - var(--reveal,1))*64px))}
+}
+
+@media(max-width:1050px){
+ .actions:lang(en){gap:12px;flex-wrap:wrap}
+ .store:lang(en){font-size:14px;padding:12px 16px}
+}
+@media(max-width:760px){
+ .sky{height:76%}
+ .actions:lang(en){justify-content:center}
+ .copy:lang(en) .more{font-size:13px}
+}
+@media(max-width:395px){
+ .actions:lang(en){flex-direction:column}
+ .pill{padding:6px 9px}
+ nav{gap:7px}
+}
+@media(min-width:761px) and (max-height:800px){
+ #steps button:before{top:1.38em}
 }
